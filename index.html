@@ -257,12 +257,12 @@ body.leesstand .edside .instr{font-size:19px}
 .edside .hints{flex-direction:column;align-items:stretch}
 .edh{margin:2px 0 10px!important}
 @media(max-width:1150px){.edrow{flex-direction:column}.edside{width:auto!important;border-left:0;border-top:1px solid #e1dfdd;max-height:none}}
-.c1 .rb.SL>span{display:none}.c1 .rb.SL{justify-content:center;min-width:26px}
+.c1 .rb.SL{font-size:11px;padding:2px 3px}.c1 .wgrp{padding:0 3px}
 .c2 .stylebox .rb{width:66px;padding:2px 4px}.c2 .stylebox .rb span{font-size:12px!important}
 .c2 .rb-sel[data-id="start.lettertype"],.c2 .fsel[data-id="start.lettertype"]{width:96px!important}
 .c2 .rb.L{min-width:44px;font-size:11px}
 .c4 .wgrp.opt{display:none}.c4 .stylebox .rb{width:58px}
-.c3 .rb.L>span{display:none}.c3 .rb.L{height:44px;min-width:34px}.c3 .wribbon{min-height:60px}
+.c3 .rb.L{min-width:40px;font-size:10.5px;padding:3px 2px}.c3 .rb.SL{font-size:10.5px}
 .wapp{font-family:"Segoe UI",Arial,sans-serif}
 li.tick{opacity:.65}
 .panel h2{line-height:1.4}
@@ -415,6 +415,58 @@ body.leesstand .pres .pslide{font-family:Verdana,"Segoe UI",Arial,sans-serif;let
 @media (max-height:820px){.pres .pstage{padding:12px}.pres .pslide{padding:22px 36px;font-size:19px;line-height:1.45}.pres .pslide h2{font-size:28px;margin-bottom:8px}.pres .pbtn{padding:8px 12px}.pres .pdoc{padding:10px 14px;font-size:17px}.pres .pdemo,.pres .pbtns,.pres .plijst{margin-bottom:8px}.pres .plijst>div{padding:6px 12px}.pres .pbig{font-size:64px}.pres .pdoel li{padding:7px 14px 7px 52px;margin:6px 0}}
 @media (max-width:800px){.pres .pslide{padding:22px;font-size:19px}.pres .pslide h1{font-size:32px}.pres .pslide h2{font-size:26px}}
 @media print{.pres{display:none}}
+
+/* ===== duidelijkere hover-effecten ===== */
+button,.lv,.world,.opt,.it,[data-tt],.lvintro{transition:background-color .15s,border-color .15s,box-shadow .15s,transform .15s,color .15s}
+.btn{cursor:pointer}
+.btn:hover:not(:disabled){filter:brightness(1.1);box-shadow:0 4px 12px rgba(0,0,0,.18);transform:translateY(-1px)}
+.btn.sec:hover:not(:disabled),.btn.ghost:hover:not(:disabled){background:var(--acc);color:#fff;filter:none}
+.btn:active:not(:disabled){transform:translateY(0);box-shadow:none}
+.btn:focus-visible,.opt:focus-visible,.rb:focus-visible,.lv:focus-visible,.gl:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.lv:not(.locked):hover{box-shadow:0 10px 24px rgba(0,0,0,.14);border-color:var(--acc);transform:translateY(-4px)}
+.side .it:hover{background:var(--accl);box-shadow:inset 4px 0 0 var(--acc)}
+.side .it.cur{box-shadow:inset 4px 0 0 var(--acc)}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--accl);transform:translateX(4px);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.rb:hover{background:#cfe0f5;border-color:#6f9fd8}
+.wtab:hover{background:#cfe0f5}
+.ttabs button:hover{background:var(--acc);color:#fff}
+.menu .mi:hover{background:#cfe0f5}
+.gal div:hover{border-color:#2b579a;background:#dbe8f7;box-shadow:0 2px 8px rgba(43,87,154,.25)}
+/* ===== lint te breed: pijltjes om te scrollen ===== */
+.wribbon{scrollbar-width:thin;scroll-behavior:smooth}
+.wribbon::-webkit-scrollbar{height:9px}.wribbon::-webkit-scrollbar-thumb{background:#b3b0ad;border-radius:5px}
+.ribnav{position:sticky;z-index:5;flex:none;align-self:stretch;width:30px;border:0;background:#2b579a;color:#fff;font-size:16px;cursor:pointer;margin:0;box-shadow:0 0 10px rgba(0,0,0,.25)}
+.ribnav.l{left:0;border-radius:0 6px 6px 0}.ribnav.r{right:0;border-radius:6px 0 0 6px;margin-left:auto}
+.ribnav:hover{background:#1b3f7a}
+/* ===== woordenlijst (eenvoudige taal) ===== */
+.gl{border-bottom:2px dotted var(--acc);cursor:help;background:linear-gradient(transparent 60%,var(--accl) 60%)}
+.gl:hover{background:var(--accl)}
+.glpop{position:absolute;z-index:9500;display:flex;gap:12px;align-items:flex-start;background:var(--card);color:var(--ink);border:2px solid var(--acc);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.2);font-size:17px;line-height:1.45}
+.glpop .gli{font-size:30px;line-height:1;min-width:36px;text-align:center}
+.glpop b{display:block;color:var(--acc);margin-bottom:2px}
+
+/* ===== menubalk bovenaan: hover ===== */
+#top .tb,#top .chip,#top .chip button,#top .logo{transition:background-color .15s,color .15s,box-shadow .15s,transform .15s}
+#top .tb{cursor:pointer}
+#top .tb:hover{background:var(--accl);box-shadow:0 0 0 3px rgba(255,255,255,.55);transform:translateY(-1px)}
+#top .chip[title],#top #tRankChip{cursor:pointer}
+#top #tRankChip:hover,#top .chip:has(#tBadges):hover{background:rgba(255,255,255,.34);box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+#top .chip button{cursor:pointer;border-radius:12px;padding:2px 6px}
+#top .chip button:hover{background:rgba(255,255,255,.28)}
+#top #tName{font-weight:700;padding:2px 8px}
+#top #tName:after{content:" ▾";font-size:12px;opacity:.85}
+#top .logo:hover{opacity:.85}
+#top .tb:focus-visible,#top .chip button:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+/* ===== profielmenu ===== */
+.pmenu{position:fixed;z-index:9600;width:320px;max-width:calc(100vw - 16px);background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.25);padding:8px;border:1px solid var(--line)}
+.pmhead{padding:8px 12px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}.pmhead small{display:block;color:var(--muted)}
+.pmi{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-radius:10px;padding:10px 12px;text-align:left;color:var(--ink);font-size:16px;cursor:pointer}
+.pmi:hover,.pmi:focus-visible{background:var(--accl);outline:none}
+.pmi>span:first-child{font-size:20px;width:26px;text-align:center}
+.pmt{flex:1;font-weight:600}.pmt small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.pmsw{width:40px;height:22px;border-radius:11px;background:#bbb;position:relative;flex:none;transition:background .15s}
+.pmsw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.pmsw.on{background:var(--ok)}.pmsw.on i{left:21px}
 </style>
 </head>
 <body>
@@ -427,7 +479,7 @@ body.leesstand .pres .pslide{font-family:Verdana,"Segoe UI",Arial,sans-serif;let
   <button class="tb" id="tTheory">📖 Theorie</button>
   <button class="tb" id="tShop">🛍️ Winkel</button>
   <button class="tb" id="tExport" title="Bewaar al je voortgang in een bestand">💾 Back-up</button>
-  <div class="chip"><span id="tName"></span><button id="tSet" title="Instellingen (leesstand, voorlezen)">⚙️</button><button id="tOut" title="Afmelden">⏏</button></div>
+  <div class="chip" id="tProf"><button id="tName" title="Jouw profiel" aria-haspopup="true"></button><button id="tSet" title="Instellingen (leesstand, voorlezen)">⚙️</button><button id="tOut" title="Afmelden">⏏</button></div>
 </div>
 <div id="mascot" class="hidden"><div class="mb"></div><div class="me"></div></div>
 <main id="app"></main>
@@ -1142,11 +1194,10 @@ function helpModal(){modal(`<div class="big">🎮</div><h2>Zo werkt Office Avont
 let curL=null,curI=0;
 function openLevel(L,i){closeMenu();curEditor=null;curL=L;curI=i;const s=lvStats(L);const e=L.ex[i],r=R(e.id);if(!r.seen){r.seen=Date.now();save();}
   const typ={ribbon:"🔍 Zoek de knop",quiz:"❓ Quizvraag",keys:"⌨️ Sneltoets",editor:"✏️ Opdracht in Word",extern:"📎 Opdracht in het echte Word"};curEdT=null;stopKeys();
-  app.innerHTML=`<div class="lvwrap ${P.settings.sideClosed?"collapsed":""}"><div class="side"><div class="sidetop"><button id="sideTog" title="Balk dichtschuiven / openschuiven">${P.settings.sideClosed?"▶":"◀"}</button><button class="btn sec" id="back" title="Alle levels">⬅<span class="lbl"> Alle levels</span></button></div><button class="btn ghost" id="sideTh" title="Theorie" style="width:100%;margin-bottom:10px;padding:8px">📖<span class="lbl"> Theorie</span></button>${INTRO[L.id]?`<button class="btn ghost" id="sideIntro" title="Introductie" style="width:100%;margin-bottom:10px;padding:8px">🎬<span class="lbl"> Introductie</span></button>`:""}<h3>${L.emoji} ${esc(L.title)}</h3>
+  app.innerHTML=`<div class="lvwrap"><div class="side"><div class="sidetop"><button class="btn sec" id="back" title="Alle levels">⬅<span class="lbl"> Alle levels</span></button></div><button class="btn ghost" id="sideTh" title="Theorie" style="width:100%;margin-bottom:10px;padding:8px">📖<span class="lbl"> Theorie</span></button>${INTRO[L.id]?`<button class="btn ghost" id="sideIntro" title="Introductie" style="width:100%;margin-bottom:10px;padding:8px">🎬<span class="lbl"> Introductie</span></button>`:""}<h3>${L.emoji} ${esc(L.title)}</h3>
    ${L.ex.map((x,k)=>{const rr=R(x.id);return `<div class="it ${k===i?"cur":""}" data-k="${k}" title="${esc(x.short)}"><span class="dot ${rr.done?"ok":rr.skip?"skip":""}">${rr.done?"✓":rr.skip?"»":k+1}</span><span class="lbl">${esc(x.short)} <span style="opacity:.7">${({ribbon:"🔍",quiz:"❓",keys:"⌨️",editor:"✏️",extern:"📎"})[x.type]}</span></span></div>`;}).join("")}
    <div class="sidepts" style="margin:12px 6px 0;font-size:14px;color:var(--muted)">${fmtP(s.score)}/${s.max} punten</div></div>
    <div class="panel" id="ex"><span class="qtype">${typ[e.type]} · ${e.type==="extern"?"punten door je leerkracht":maxOf(e)+" punten"}</span></div></div>`;
-  $("#sideTog").onclick=()=>{P.settings.sideClosed=!P.settings.sideClosed;save();const w=app.querySelector(".lvwrap");w.classList.toggle("collapsed",P.settings.sideClosed);setTimeout(()=>window.dispatchEvent(new Event("resize")),250);$("#sideTog").textContent=P.settings.sideClosed?"▶":"◀";};
   $("#back").onclick=goHome;$("#sideTh").onclick=()=>renderTheory(L.id,()=>openLevel(L,i));if($("#sideIntro"))$("#sideIntro").onclick=()=>showIntro(L,()=>openLevel(L,i));app.querySelectorAll(".it").forEach(d=>d.onclick=()=>openLevel(L,+d.dataset.k));
   const box=$("#ex");
   if(e.type==="ribbon")renderRibbonEx(box,e,r);else if(e.type==="keys")renderKeys(box,e,r);else if(e.type==="quiz")renderQuiz(box,e,r);else if(e.type==="extern")renderExtern(box,e,r);else renderEditorEx(box,e,r);
@@ -1184,7 +1235,7 @@ function afterChange(){checkBadges();const L=curL,s=lvStats(L);
 /* ---- Zoek de knop ---- */
 function renderRibbonEx(box,e,r){
   const head=box.querySelector(".qtype").outerHTML;
-  box.innerHTML=head+`<h2>${e.q} ${sayBtn(e.q)}</h2>${r.done?`<div class="fb ok">✔ Juist! <b>${esc(BTN[e.target[0]].label)}</b> ${BTN[e.target[0]].titel?"staat bovenaan in de <b>blauwe titelbalk</b> van Word.":`staat op het tabblad <b>${esc(BTN[e.target[0]].tab)}</b>, in de groep <b>${esc(BTN[e.target[0]].group)}</b>.`} (${fmtP(exScore(e,r))}/${maxOf(e)} punten)</div>`:`<p style="color:var(--muted)">Klik op een tabblad om het te openen. Wijs een knop aan om zijn naam te zien.</p>`}
+  box.innerHTML=head+`<h2>${Q(e)} ${sayBtn(Q(e))}</h2>${r.done?`<div class="fb ok">✔ Juist! <b>${esc(BTN[e.target[0]].label)}</b> ${BTN[e.target[0]].titel?"staat bovenaan in de <b>blauwe titelbalk</b> van Word.":`staat op het tabblad <b>${esc(BTN[e.target[0]].tab)}</b>, in de groep <b>${esc(BTN[e.target[0]].group)}</b>.`} (${fmtP(exScore(e,r))}/${maxOf(e)} punten)</div>`:`<p style="color:var(--muted)">Klik op een tabblad om het te openen. Wijs een knop aan om zijn naam te zien.</p>`}
    <div id="fb"></div><div id="rb"></div>${hintHTML(e,r)}${navRow(e,r)}`;
   const tgtTab=e.target[0].split(".")[0];
   const rib=buildRibbon($("#rb"),{mode:"find",pulseTab:r.hints.includes(2)&&!r.done?tgtTab:null,onBtn:(id,el)=>{
@@ -1203,7 +1254,7 @@ function comboOf(ev){if(["Control","Shift","Alt","Meta","AltGraph","CapsLock","T
   const k=ev.key.length===1?ev.key.toUpperCase():ev.key;return (ev.ctrlKey||ev.metaKey?"Ctrl+":"")+(ev.shiftKey?"Shift+":"")+(ev.altKey?"Alt+":"")+k;}
 function renderKeys(box,e,r){
   const head=box.querySelector(".qtype").outerHTML;stopKeys();
-  box.innerHTML=head+`<h2>${e.q} ${sayBtn(e.q)}</h2>
+  box.innerHTML=head+`<h2>${Q(e)} ${sayBtn(Q(e))}</h2>
    <div id="kb" style="margin:14px 0;border:3px dashed var(--acc2);border-radius:16px;padding:26px;text-align:center;background:var(--accl)">
     <div style="font-size:44px">⌨️</div><div id="kshow" style="font-size:26px;font-weight:800;min-height:34px;margin-top:6px">${r.done?esc(e.combo.replace("+"," + ")):"Druk nu op de toetsen …"}</div>
     <div style="color:var(--muted);font-size:14px;margin-top:6px">${r.done?"":"Houd de eerste toets ingedrukt en druk dan op de tweede."}</div></div>
@@ -1221,7 +1272,7 @@ function renderKeys(box,e,r){
 /* ---- Quiz ---- */
 function renderQuiz(box,e,r){
   const head=box.querySelector(".qtype").outerHTML;r.wrong=r.wrong||[];
-  box.innerHTML=head+`<h2>${e.q} ${sayBtn(e.q+" "+e.opts.map((o,k)=>"ABCD"[k]+": "+plain(o)).join(". "))}</h2><div class="opts">${e.opts.map((o,k)=>`<button class="opt ${r.done&&k===e.ok?"right":""} ${r.wrong.includes(k)?"wrong":""}" data-k="${k}" ${r.done||r.wrong.includes(k)?"disabled":""}><b>${"ABCD"[k]}</b><span>${o}</span></button>`).join("")}</div>
+  box.innerHTML=head+`<h2>${Q(e)} ${sayBtn(Q(e)+" "+e.opts.map((o,k)=>"ABCD"[k]+": "+plain(o)).join(". "))}</h2><div class="opts">${e.opts.map((o,k)=>`<button class="opt ${r.done&&k===e.ok?"right":""} ${r.wrong.includes(k)?"wrong":""}" data-k="${k}" ${r.done||r.wrong.includes(k)?"disabled":""}><b>${"ABCD"[k]}</b><span>${o}</span></button>`).join("")}</div>
    <div id="fb">${r.done?`<div class="fb ok">✔ Juist! ${esc(e.explain)} (${fmtP(exScore(e,r))}/${maxOf(e)} punten)</div>`:""}</div>${hintHTML(e,r)}${navRow(e,r)}`;
   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===e.ok){succeed(e,r);renderQuiz(box,e,r);}
     else{fail(r);r.wrong.push(k);save();renderQuiz(box,e,r);$("#fb").innerHTML='<div class="fb bad">✘ Dat is niet juist. Probeer opnieuw!</div>';}});
@@ -1282,7 +1333,14 @@ function buildRibbon(host,opt){
     if(opt.onRender)opt.onRender(ribEl);fit();
   }
   const wappEl=host.querySelector(".wapp");
-  function fit(){["c1","c2","c3","c4"].forEach(c=>wappEl.classList.remove(c));for(const c of ["c1","c2","c3","c4"]){if(ribEl.scrollWidth<=ribEl.clientWidth+1)break;wappEl.classList.add(c);}}
+  function fit(){["c1","c2","c3","c4","ovf"].forEach(c=>wappEl.classList.remove(c));ribEl.querySelectorAll(".ribnav").forEach(x=>x.remove());
+    for(const c of ["c2","c4","c1","c3"]){if(ribEl.scrollWidth<=ribEl.clientWidth+1)break;wappEl.classList.add(c);}
+    if(ribEl.scrollWidth>ribEl.clientWidth+1){wappEl.classList.add("ovf");
+      const mk=(cls,txt,d)=>{const b=document.createElement("button");b.type="button";b.className="ribnav "+cls;b.textContent=txt;b.title=d>0?"Meer knoppen rechts":"Meer knoppen links";
+        b.addEventListener("mousedown",ev=>ev.preventDefault());b.onclick=ev=>{ev.stopPropagation();ribEl.scrollBy({left:d*Math.round(ribEl.clientWidth*0.6),behavior:"smooth"});};return b;};
+      ribEl.prepend(mk("l","◀",-1));ribEl.append(mk("r","▶",1));
+      const upd=()=>{const l=ribEl.querySelector(".ribnav.l"),r=ribEl.querySelector(".ribnav.r");if(!l||!r)return;l.style.visibility=ribEl.scrollLeft>4?"visible":"hidden";r.style.visibility=ribEl.scrollLeft+ribEl.clientWidth<ribEl.scrollWidth-4?"visible":"hidden";};
+      ribEl.onscroll=upd;upd();}}
   window.addEventListener("resize",()=>{if(document.body.contains(wappEl))fit();});
   tabsEl.addEventListener("mousedown",ev=>ev.preventDefault());
   tabsEl.addEventListener("click",ev=>{const x=ev.target.closest("[data-id]");if(x){opt.onBtn(x.dataset.id,x,ev);return;}const b=ev.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;closeMenu();render();});
@@ -1309,6 +1367,8 @@ function openMenu(anchor,html,bind){closeMenu();const m=document.createElement("
 // Kleurfamilies: varianten van dezelfde kleur worden allemaal goedgekeurd
 const KLEURFAMILIES=[["#FF0000","#C00000"],["#0070C0","#00B0F0","#002060","#0000FF"],["#00B050","#92D050","#00FF00"],["#7030A0"],["#808080","#C0C0C0"],["#FFFF00","#FFC000"]];
 function kleurFam(hex){const H=hex.toUpperCase();const f=KLEURFAMILIES.find(g=>g.includes(H))||[H];return f.map(hex2rgb);}
+let glObs=null;
+function startWoordenlijst(){if(glObs)glObs.disconnect();glObs=new MutationObserver(()=>{if(!simpel())return;const ex=document.getElementById("ex");if(!ex)return;glObs.disconnect();try{woordenlijst(ex);}finally{glObs.observe(app,{childList:true,subtree:true});}});glObs.observe(app,{childList:true,subtree:true});}
 function hex2rgb(h){h=h.replace("#","");const n=parseInt(h,16);return `rgb(${n>>16&255}, ${n>>8&255}, ${n&255})`;}
 
 function mountEditor(host,e,snap){
@@ -1518,13 +1578,27 @@ const THEORIE = [
   {n:"Afdrukken",btn:"bestand.afdrukken",waar:"Bestand",key:"Ctrl + P",uitleg:"Drukt je document af op papier."},
   {n:"Spelling en grammatica",btn:"controleren.spelling",waar:"Controleren › Controle",key:"F7",uitleg:"Zoekt schrijffouten in je tekst. Een rode golflijn = spelfout, een blauwe = grammatica."},
   {n:"Woorden tellen",btn:"controleren.woordentellen",waar:"Controleren › Controle",uitleg:"Toont hoeveel woorden, tekens en pagina's je tekst heeft. Je ziet het aantal woorden ook onderaan in de statusbalk."}]},
- {id:"extra",titel:"Extra: affiches en folders",emoji:"✨",intro:"Knoppen die je nodig hebt in de mix-levels om mooie affiches en folders te maken.",items:[
+ {id:"L5",titel:"Level 5: Brieven en verslagen",emoji:"✉️",intro:"In level 5 combineer je alles uit level 1, 2 en 4. Deze knoppen zijn nieuw.",items:[
+  {n:"Opmaak kopiëren",btn:"start.opmaakkopieren",waar:"Start › Klembord",uitleg:"Klik in tekst met de juiste opmaak. Klik op het kwastje. Klik daarna op de tekst die dezelfde opmaak moet krijgen.",tip:"Dubbelklik op het kwastje om de opmaak op meerdere plaatsen te zetten. Druk op Esc om te stoppen."},
+  {n:"Voettekst",btn:"invoegen.voettekst",waar:"Invoegen › Koptekst en voettekst",uitleg:"Tekst onderaan elke pagina. Je typt hem maar één keer. Klik daarna op Koptekst en voettekst sluiten."},
+  {n:"Spelling en grammatica",btn:"controleren.spelling",waar:"Controleren › Controle",key:"F7",uitleg:"Word zoekt schrijffouten. Een rode golflijn onder een woord betekent: dit woord is misschien fout."},
+  {n:"Woorden tellen",btn:"controleren.woordentellen",waar:"Controleren › Controle",uitleg:"Toont hoeveel woorden, tekens en pagina's je tekst heeft. Je ziet het aantal woorden ook onderaan in de statusbalk."},
+  {n:"Inhoudsopgave",btn:"verwijzingen.inhoudsopgave",waar:"Verwijzingen › Inhoudsopgave",uitleg:"Een lijst van alle titels met hun paginanummer.",stappen:["Geef elke titel de stijl Kop 1 of Kop 2.","Klik op de plaats waar de inhoudsopgave moet komen.","Klik op Verwijzingen › Inhoudsopgave en kies een automatische inhoudsopgave."],tip:"Iets veranderd? Klik in de inhoudsopgave op Tabel bijwerken."},
+  {n:"Pagina-einde",btn:"invoegen.paginaeinde",waar:"Invoegen › Pagina's",key:"Ctrl + Enter",uitleg:"Een nieuw hoofdstuk op een nieuwe pagina laten beginnen. Gebruik nooit een reeks Enters."},
+  {n:"Opnieuw",g:"↪️",key:"Ctrl + Y",uitleg:"Iets wat je ongedaan maakte (Ctrl + Z), toch terugzetten."}]},
+ {id:"extra",titel:"Level 6: Affiches en folders",emoji:"✨",intro:"Knoppen die je nodig hebt in de mix-levels om mooie affiches en folders te maken.",items:[
   {n:"Watermerk",btn:"ontwerpen.watermerk",waar:"Ontwerpen › Paginaachtergrond",uitleg:"Zet een lichte tekst schuin op de achtergrond van elke pagina, bv. CONCEPT."},
   {n:"Kolommen",btn:"indeling.kolommen",waar:"Indeling › Pagina-instelling",uitleg:"Zet tekst in 2 of 3 kolommen naast elkaar, zoals in een krant."},
   {n:"WordArt",btn:"invoegen.wordart",waar:"Invoegen › Tekst",uitleg:"Maakt een opvallende titel met een effect."},
   {n:"Teksteffecten",btn:"start.teksteffecten",waar:"Start › Lettertype",uitleg:"Geeft gewone tekst een schaduw, gloed of rand."},
   {n:"Een goede affiche",g:"🪧",uitleg:"Titel groot (36 of meer) en vet. Weinig tekst. Een duidelijke kleur op een lichte achtergrond. Eén of twee lettertypes."},
-  {n:"Een goede brief",g:"✉️",uitleg:"Eén lettertype, grootte 11 of 12. Titels met een Kop-stijl. Tekst uitgevuld of links. Groet en naam onderaan."}]}
+  {n:"Een goede brief",g:"✉️",uitleg:"Eén lettertype, grootte 11 of 12. Titels met een Kop-stijl. Tekst uitgevuld of links. Groet en naam onderaan."}]},
+ {id:"L7",titel:"Level 7: Eindbaas",emoji:"🏆",intro:"In de eindopdrachten heb je alles nodig. Zo pak je een grote opdracht aan.",items:[
+  {n:"Stap 1: lees alles",g:"👀",uitleg:"Lees eerst de hele opdracht. Pas daarna begin je te klikken."},
+  {n:"Stap 2: bestandsnaam",g:"📄",uitleg:"Geef je bestand meteen de juiste naam. Klik bovenaan op de naam in de blauwe balk."},
+  {n:"Stap 3: stap per stap",g:"✅",uitleg:"Doe de opdracht stap per stap. Vink af wat klaar is."},
+  {n:"Stap 4: controleer",g:"🔍",uitleg:"Kijk alles nog eens na voor je op Controleer mijn werk klikt.",stappen:["Klopt de bestandsnaam?","Zijn de titels opgemaakt?","Staan de tabel en de foto op de juiste plaats?","Is de pagina-indeling in orde?","Zijn er geen lege alinea's of tikfouten?"]},
+  {n:"Vast?",g:"🆘",uitleg:"Kijk in de theorie van level 1 tot 6. Je vindt ze bovenaan bij de tabbladen. Of koop een hint."}]}
 ];
 const SNELTOETSEN = [["Ctrl + B","Vet"],["Ctrl + I","Cursief"],["Ctrl + U","Onderstrepen"],["Ctrl + E","Centreren"],["Ctrl + L","Links uitlijnen"],["Ctrl + R","Rechts uitlijnen"],["Ctrl + J","Uitvullen"],
  ["Ctrl + C","Kopiëren"],["Ctrl + X","Knippen"],["Ctrl + V","Plakken"],["Ctrl + A","Alles selecteren"],["Ctrl + Z","Ongedaan maken"],["Ctrl + Y","Opnieuw (ongedaan maken terugdraaien)"],
@@ -1538,6 +1612,165 @@ const TEKENS = [["¶","Hier werd op <b>Enter</b> gedrukt. Er begint een nieuwe a
    en slotdia worden automatisch gemaakt.
    uitleg: {titel, tekst, btn:[ribbon-ids], key:[sneltoetsen], demo:{voor,na}|{html}, tip}
    ============================================================ */
+/* ============================================================
+   EENVOUDIGE TAAL (instelling) + WOORDENLIJST
+   SIMPEL: kortere, eenvoudigere opgave per oefening.
+   WOORDEN: uitleg bij moeilijke woorden (klik op een onderstreept woord).
+   ============================================================ */
+const SIMPEL = {
+ L1r1:"Maak tekst <b>vet</b> (dikke letters).<br>👉 Klik op de juiste knop.",
+ L1r2:"Zet een lijn <b>onder</b> de tekst.<br>👉 Klik op de juiste knop.",
+ L1r3:"Maak de <b>letters rood</b>.<br>👉 Klik op de juiste knop.",
+ L1q1:"Wat doet <b>Ctrl + B</b>?",
+ L1q2:"Je wil één woord <b>schuin</b> maken (cursief). Wat doe je <b>eerst</b>?",
+ L1r4:"Kies een <b>ander lettertype</b>: niet Aptos, maar Arial.<br>👉 Klik op de juiste plaats.",
+ L1r5:"Maak de titel <b>groter</b>. Je kiest zelf het getal 24.<br>👉 Klik op de juiste plaats.",
+ L1r6:"Geef een zin een <b>gele achtergrond</b>. Zoals met een fluostift.<br>👉 Klik op de juiste knop.",
+ L1r7:"Je bestand heet <b>Document1</b>. Je wil een <b>nieuwe naam</b>: Prijslijst.<br>👉 Klik op de juiste plaats.",
+ L1q3:"Wat is <b>lettergrootte</b>?",
+ L1q4:"Welke knop maakt tekst <b>schuin</b>?",
+ L1q5:"<b>Markeren</b> en <b>tekenkleur</b>: wat is het verschil?",
+ L1q6:"Je maakt een prijslijst voor de cafetaria. Welke <b>naam</b> is het best voor je bestand?",
+ L2r1:"Zet de titel <b>in het midden</b>.<br>👉 Klik op de juiste knop.",
+ L2r2:"Maak een lijstje met <b>bolletjes</b> (•).<br>👉 Klik op de juiste knop.",
+ L2r3:"Zet <b>nummers</b> voor de stappen: 1, 2, 3.<br>👉 Klik op de juiste knop.",
+ L2q1:"Wanneer kies je <b>nummers</b> (1, 2, 3) en geen bolletjes?",
+ L2q2:"Wat is een <b>alinea</b> in Word?",
+ L2r4:"Zet <b>meer ruimte</b> tussen de regels.<br>👉 Klik op de juiste knop.",
+ L2r5:"Schuif een lijstje <b>een beetje naar rechts</b>.<br>👉 Klik op de juiste knop.",
+ L2r6:"Je wil zien <b>waar je op Enter drukte</b>.<br>👉 Klik op de juiste knop.",
+ L2q3:"Wat doet de knop <b>Uitvullen</b>?",
+ L2q4:"De regels staan <b>te dicht</b> bij elkaar. Welke regelafstand geeft de <b>meeste ruimte</b>?",
+ L2q5:"Je maakt een titel. Waarom kies je de stijl <b>Kop 1</b>?",
+ L2q6:"Wat betekent het teken <b>¶</b>?",
+ L2q7:"Je ziet <span class='sym'>Mijn<i>·</i>school</span>. Wat is het <b>puntje ·</b>?",
+ L2q8:"Je ziet: <span class='sym'>Menu<i>¶¶¶</i>Maandag<i>¶</i></span>. Wat is het probleem?",
+ L2q9:"Welke tekens mogen <b>niet</b> in de naam van een bestand?",
+ L3r1:"Maak een <b>tabel</b>.<br>👉 Klik op de juiste knop.",
+ L3r2:"Zet een <b>foto</b> in je blad.<br>👉 Klik op de juiste knop.",
+ L3r3:"Teken een <b>pijl</b> of een <b>cirkel</b>.<br>👉 Klik op de juiste knop.",
+ L3q1:"Waaruit bestaat een <b>tabel</b>?",
+ L3q2:"Een <b>rij</b> in een tabel gaat ...",
+ L3r4:"De tekst moet <b>rond de foto</b> lopen.<br>👉 Klik op de juiste knop. (Je hoeft geen foto aan te klikken.)",
+ L3r5:"De tabel moet op een <b>nieuwe pagina</b> beginnen.<br>👉 Klik op de juiste knop.",
+ L3r6:"Je wil het teken <b>©</b> of <b>€</b>. Het staat niet op je toetsenbord.<br>👉 Klik op de juiste knop.",
+ L3q3:"Je kiest bij een foto <b>Vierkant</b>. Wat gebeurt er?",
+ L3q4:"Je maakt een foto <b>groter</b>. De foto mag <b>niet uitrekken</b>. Hoe doe je dat?",
+ L3q5:"Je typt in een tabel. Met welke toets ga je naar het <b>volgende vakje</b>?",
+ L3q6:"Je ziet <span class='sym'>Naam:<i>→</i>Sam</span>. Wat is het <b>pijltje →</b>?",
+ L3q7:"Je ziet in je tabel: <span class='sym'>Zwemmen<i>··</i>€<i>·</i>45</span>. Wat doe je?",
+ L4r1:"Je affiche moet <b>liggend</b>: breder dan hoog.<br>👉 Klik op de juiste knop.",
+ L4r2:"De <b>witte randen</b> rond je tekst moeten <b>smaller</b>.<br>👉 Klik op de juiste knop.",
+ L4r3:"De naam van je school moet <b>bovenaan elke pagina</b>.<br>👉 Klik op de juiste knop.",
+ L4q1:"Wat betekent <b>Liggend</b>?",
+ L4q2:"Wat zijn <b>marges</b>?",
+ L4r4:"Je hebt 6 pagina's. Op elke pagina moet <b>vanzelf een nummer</b> komen.<br>👉 Klik op de juiste knop.",
+ L4r5:"Zet een <b>rand rond de hele pagina</b>.<br>👉 Klik op de juiste knop.",
+ L4r6:"Bewaar je bestand met een <b>nieuwe naam</b>. Het oude bestand moet blijven.<br>👉 Klik op de juiste knop.",
+ L4r7:"Word moet alles <b>vanzelf bewaren</b> op OneDrive.<br>👉 Klik op de juiste knop.",
+ L4q3:"Waar staat een <b>koptekst</b>?",
+ L4q4:"<b>Opslaan</b> en <b>Opslaan als</b>: wat is het verschil?",
+ L4q5:"Waarom typ je de <b>paginanummers niet zelf</b>?",
+ L4q6:"Je ziet <span class='sym'><i>·····Pagina-einde·····</i></span>. Wat betekent dat?",
+ L4q7:"Linksboven staat: <b>Automatisch opslaan: Aan</b>. Wat betekent dat?",
+ L5r1:"Het woord 'Vertrouwelijk' moet <b>onderaan elke pagina</b>.<br>👉 Klik op de juiste knop.",
+ L5r2:"Je titel is mooi. Geef een andere titel <b>dezelfde opmaak</b>, in één klik.<br>👉 Klik op de juiste knop.",
+ L5q1:"Je schrijft een brief. Welke opmaak kan je het <b>best lezen</b>?",
+ L5q2:"Een nieuw hoofdstuk moet op een <b>nieuwe pagina</b> beginnen. Wat doe je?",
+ L5r3:"Zoek <b>schrijffouten</b> in je brief.<br>👉 Klik op de juiste knop.",
+ L5r4:"Je verslag moet <b>200 woorden</b> hebben. Hoeveel woorden heb je nu?<br>👉 Klik op de juiste knop.",
+ L5q3:"Je verslag heeft 5 pagina's. Je <b>naam</b> moet <b>bovenaan</b> elke pagina. Het <b>nummer</b> moet <b>onderaan</b>. Wat doe je?",
+ L5q4:"Word moet <b>zelf een inhoudsopgave</b> maken. Wat doe je <b>eerst</b>?",
+ L6r1:"Je affiche moet een <b>lichtblauwe achtergrond</b>.<br>👉 Klik op de juiste knop.",
+ L6r2:"Het woord <b>CONCEPT</b> moet licht en schuin <b>achter de tekst</b> staan, op elke pagina.<br>👉 Klik op de juiste knop.",
+ L6q1:"De tekst staat <b>onder</b> de foto. Je wil de tekst <b>naast</b> de foto. Wat verander je?",
+ L6q2:"Je tabel heeft 8 kolommen. De tabel is <b>te breed</b>. Wat is een goede oplossing?",
+ L6r3:"Zet de tekst in <b>twee kolommen</b>, zoals in een krant.<br>👉 Klik op de juiste knop.",
+ L6r4:"Maak een titel met een <b>speciaal effect</b>, bijvoorbeeld een schaduw.<br>👉 Klik op de juiste knop.",
+ L6q3:"Je wil de prijzen <b>netjes onder elkaar</b>. Wat gebruik je?",
+ L6q4:"Je kan een affiche <b>van ver</b> lezen. Welke titel kies je?",
+ L7q1:"Welke knop staat <b>niet</b> bij <b>Start</b>?",
+ L7q2:"Je maakt een woord <b>rood</b>. Wat is de juiste volgorde?",
+ L7r1:"Alle titels hebben een Kop-stijl. Maak nu een <b>inhoudsopgave</b>.<br>👉 Klik op de juiste knop.",
+ L4k3:"Oei, je wiste een zin! Zet hem <b>terug</b>.<br>⌨️ Druk op de sneltoets.",
+ L5k2:"Je zette iets terug, maar je wil het toch weg. Druk op de sneltoets voor <b>opnieuw</b>.",
+ L6k1:"Je wil een foto <b>verplaatsen</b>. Eerst <b>knippen</b>.<br>⌨️ Druk op de sneltoets.",
+};
+/* [zoekwoorden (regex), titel, icoon, uitleg in eenvoudige taal] */
+const WOORDEN = [
+ ["selecteer\\w*|geselecteerd","Selecteren","🖱️","Tekst aanduiden. De tekst krijgt een grijze achtergrond. Dan weet Word wat je wil veranderen."],
+ ["alinea'?s?","Alinea","¶","Een stuk tekst tot je op Enter drukt."],
+ ["lettertype\\w*","Lettertype","🔤","De vorm van de letters, bv. Arial of Aptos."],
+ ["lettergrootte|tekengrootte","Lettergrootte","🔠","Hoe groot de letters zijn. Een groter getal = grotere letters."],
+ ["tekenkleur","Tekenkleur","🎨","De kleur van de letters zelf."],
+ ["markeren|markeer\\w*|gemarkeerd","Markeren","🖍️","De achtergrond achter de tekst kleuren, zoals met een fluostift."],
+ ["cursief","Cursief","𝘐","Schuine letters."],
+ ["onderstre\\w+","Onderstrepen","U̲","Een lijn onder de tekst."],
+ ["centre\\w+","Centreren","↔️","In het midden zetten."],
+ ["uitlijn\\w*|lijn \\w+ uit","Uitlijnen","📏","Kiezen waar de tekst staat: links, in het midden of rechts."],
+ ["uitvullen|uit te vullen","Uitvullen","▤","De tekst loopt van de linkerkant tot de rechterkant."],
+ ["opsomming\\w*","Opsomming","•","Een lijstje met bolletjes."],
+ ["nummering|nummeren","Nummering","1.","Een lijstje met nummers: 1, 2, 3."],
+ ["inspring\\w*|springt in","Inspringen","➡️","Een alinea een beetje naar rechts schuiven."],
+ ["regelafstand","Regelafstand","↕️","De ruimte tussen de regels."],
+ ["stijl(en)?","Stijl","🏷️","Een opmaak die klaarstaat, bv. Kop 1 voor een titel."],
+ ["tabel(len)?","Tabel","▦","Vakjes in rijen en kolommen."],
+ ["rij(en)?","Rij","➡️","Vakjes naast elkaar, van links naar rechts."],
+ ["kolom(men)?","Kolom","⬇️","Vakjes onder elkaar, van boven naar onder."],
+ ["cel(len)?","Cel","▢","Eén vakje in een tabel."],
+ ["afbeelding(en)?","Afbeelding","🖼️","Een foto of een tekening."],
+ ["tekstterugloop","Tekstterugloop","🔁","Hoe de tekst rond een foto loopt."],
+ ["afdrukstand","Afdrukstand","📄","Staat het blad recht (staand) of op zijn kant (liggend)?"],
+ ["liggend","Liggend","▭","Het blad is breder dan hoog."],
+ ["staand","Staand","▯","Het blad is hoger dan breed, zoals een brief."],
+ ["marges?","Marge","⬜","De witte rand rond je tekst."],
+ ["koptekst\\w*","Koptekst","⬆️","Tekst bovenaan elke pagina."],
+ ["voettekst\\w*","Voettekst","⬇️","Tekst onderaan elke pagina."],
+ ["paginanummers?","Paginanummer","#️⃣","Het nummer van de pagina. Word zet het zelf."],
+ ["pagina-einde","Pagina-einde","📃","Hier begint een nieuwe pagina."],
+ ["paginarand\\w*","Paginarand","🔲","Een lijn rond de hele pagina."],
+ ["paginakleur","Paginakleur","🎨","De kleur van de achtergrond van de pagina."],
+ ["watermerk","Watermerk","💧","Lichte tekst achter je tekst, bv. CONCEPT."],
+ ["bestandsnaam|naam van je bestand","Bestandsnaam","📄","De naam van je bestand. Die zie je bovenaan in de blauwe balk."],
+ ["opslaan als","Opslaan als","💾","Je bestand bewaren met een nieuwe naam. Het oude bestand blijft."],
+ ["sneltoets\\w*","Sneltoets","⌨️","Twee toetsen samen. Bv. Ctrl + B. Houd Ctrl vast en druk op B."],
+ ["tabblad\\w*","Tabblad","🗂️","De woorden bovenaan het lint: Start, Invoegen, Indeling ..."],
+ ["lint","Lint","🎀","De balk met alle knoppen bovenaan in Word."],
+ ["ongedaan","Ongedaan maken","↩️","Je laatste stap terugdraaien. Sneltoets: Ctrl + Z."],
+ ["kopiëren","Kopiëren","📋","Een kopie maken. Het origineel blijft staan."],
+ ["plakken","Plakken","📌","Iets dat je kopieerde of knipte, op een nieuwe plaats zetten."],
+ ["knippen","Knippen","✂️","Iets wegnemen om het ergens anders te plakken."],
+ ["inhoudsopgave","Inhoudsopgave","📑","Een lijst van alle titels met hun pagina."],
+ ["spelling","Spelling","✍️","Of je woorden juist geschreven zijn."],
+];
+const WORD_RE = WOORDEN.map(w=>new RegExp("(?<![\\p{L}\\p{N}])("+w[0]+")(?![\\p{L}\\p{N}])","iu"));
+function simpel(){return !!(P&&P.settings&&P.settings.simpel);}
+function Q(e){return simpel()&&SIMPEL[e.id]?SIMPEL[e.id]:e.q;}
+/* moeilijke woorden in een stuk scherm onderstrepen (niet in Word zelf, niet in knoppen) */
+function woordenlijst(root){
+  if(!simpel()||!root)return;const used=new Set([...root.querySelectorAll('.gl')].map(g=>+g.dataset.gl));
+  const skip=el=>el.closest(".wdoc,.wribbon,.wtabs,.wtop,.wstatus,button,.opt,kbd,.sym,input,textarea,.gl,.menu,.say,.qtype,code");
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data.trim()&&n.parentElement&&!skip(n.parentElement)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[];let n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(node=>{let txt=node.data;const frag=document.createDocumentFragment();let changed=false;
+    while(txt){let best=null;
+      WORD_RE.forEach((re,i)=>{if(used.has(i))return;const m=re.exec(txt);if(m&&(!best||m.index<best.m.index))best={m,i};});
+      if(!best)break;used.add(best.i);changed=true;
+      frag.appendChild(document.createTextNode(txt.slice(0,best.m.index)));
+      const s=document.createElement("span");s.className="gl";s.tabIndex=0;s.dataset.gl=best.i;s.textContent=best.m[0];frag.appendChild(s);
+      txt=txt.slice(best.m.index+best.m[0].length);}
+    if(changed){frag.appendChild(document.createTextNode(txt));node.parentNode.replaceChild(frag,node);}});
+}
+let glPop=null;
+function glClose(){if(glPop){glPop.remove();glPop=null;}}
+document.addEventListener("click",ev=>{const g=ev.target.closest&&ev.target.closest(".gl");if(!g){if(glPop&&!ev.target.closest(".glpop"))glClose();return;}
+  ev.preventDefault();ev.stopPropagation();glClose();const w=WOORDEN[+g.dataset.gl];
+  glPop=document.createElement("div");glPop.className="glpop";
+  glPop.innerHTML=`<div class="gli">${w[2]}</div><div><b>${esc(w[1])}</b><div>${w[3]}</div></div><button class="say" data-say="${esc(w[1]+". "+w[3])}" title="Lees voor">🔊</button>`;
+  document.body.appendChild(glPop);const r=g.getBoundingClientRect();const pw=Math.min(340,window.innerWidth-20);glPop.style.width=pw+"px";
+  glPop.style.left=Math.max(10,Math.min(window.innerWidth-pw-10,r.left))+"px";glPop.style.top=(r.bottom+8+window.scrollY)+"px";},true);
+document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("gl")){document.activeElement.click();}if(ev.key==="Escape")glClose();});
+
 const INTRO = {
 L1:{waarom:"Een tekst met een duidelijke titel en een paar belangrijke woorden in de kijker leest veel vlotter. Dat leer je in dit level.",
  doelen:["tekst selecteren","tekst vet, cursief of onderstreept maken","het lettertype en de lettergrootte kiezen","een tekenkleur geven en tekst markeren","je bestand een goede naam geven"],
@@ -1735,8 +1968,8 @@ function vn(s){return String(s).replace(/\{voornaam\}/g,voornaam());}
 function plain(html){const d=document.createElement("div");d.innerHTML=html;return d.textContent.replace(/\s+/g," ").trim();}
 function sayBtn(text){return `<button class="say" data-say="${esc(plain(text))}" title="Lees voor">🔊</button>`;}
 let theoryBack=null;
-function renderTheory(tab,back){stopKeys();closeMenu();curEditor=null;if(back)theoryBack=back;tab=tab||"algemeen";P.theorySeen=P.theorySeen||{};P.theorySeen[tab]=1;save();checkBadges();
-  const tabs=[...THEORIE.map(t=>[t.id,t.emoji+" "+(/^L\d$/.test(t.id)?t.id.replace("L","Level "):t.id==="extra"?"Extra":t.titel)]),["keys","⌨️ Sneltoetsen"],["tekens","¶ Verborgen tekens"]];
+function renderTheory(tab,back){stopKeys();closeMenu();curEditor=null;if(back)theoryBack=back;tab=tab||"algemeen";if(tab==="L6")tab="extra";if(!["keys","tekens"].includes(tab)&&!THEORIE.find(x=>x.id===tab))tab="algemeen";P.theorySeen=P.theorySeen||{};P.theorySeen[tab]=1;save();checkBadges();
+  const tabs=[...THEORIE.map(t=>[t.id,t.emoji+" "+(/^L\d$/.test(t.id)?t.id.replace("L","Level "):t.id==="extra"?"Level 6":t.titel)]),["keys","⌨️ Sneltoetsen"],["tekens","¶ Verborgen tekens"]];
   let body="";
   if(tab==="keys")body=`<h2>⌨️ Sneltoetsen ${sayBtn("Sneltoetsen. "+SNELTOETSEN.map(k=>k[0].replace(/\+/g,"plus")+": "+k[1]).join(". "))}</h2><p class="lead">Houd de eerste toets (bv. <b>Ctrl</b>) ingedrukt en druk dan op de tweede toets.</p>
    <table class="ttab"><tbody>${SNELTOETSEN.map(k=>`<tr><td>${k[0].split(" + ").map(x=>`<kbd>${esc(x)}</kbd>`).join(" + ")}</td><td>${esc(k[1])}</td></tr>`).join("")}</tbody></table>`;
@@ -1761,11 +1994,12 @@ function speak(t){if(!("speechSynthesis" in window)){toast("Voorlezen werkt niet
    ============================================================ */
 function applySettings(){const s=P.settings;document.body.classList.toggle("leesstand",!!s.lees);document.body.classList.toggle("nosay",!s.voorlees);}
 function settingsModal(){const s=P.settings;modal(`<h2>⚙️ Instellingen</h2><div style="text-align:left;font-size:18px;line-height:1.6">
+  <label class="setr"><input type="checkbox" id="sSimpel" ${s.simpel?"checked":""}> <span><b>Eenvoudige taal 🔤</b><br><small>Kortere zinnen in de opdrachten. Moeilijke woorden zijn onderstreept: klik erop voor uitleg.</small></span></label>
   <label class="setr"><input type="checkbox" id="sLees" ${s.lees?"checked":""}> <span><b>Leesstand</b><br><small>Grotere letters, meer ruimte tussen letters, woorden en regels. Ook het lint wordt groter.</small></span></label>
   <label class="setr"><input type="checkbox" id="sVoor" ${s.voorlees?"checked":""}> <span><b>Voorleesknoppen 🔊</b><br><small>Laat vragen, opdrachten en theorie voorlezen.</small></span></label>
   <label class="setr"><input type="checkbox" id="sTrag" ${s.trager?"checked":""}> <span><b>Trager voorlezen</b></span></label>
   <label class="setr"><input type="checkbox" id="sPlak" ${s.plak?"checked":""}> <span><b>Sneltoetsen na elkaar</b><br><small>Voor wie twee toetsen tegelijk moeilijk vindt: druk eerst op Ctrl, laat los en druk dan de letter (binnen 3 seconden).</small></span></label>
-  </div><button class="btn" data-close="ok">Bewaren</button>`,v=>{},ov=>{const b=ov.querySelector("[data-close]");const old=b.onclick;b.onclick=()=>{s.lees=ov.querySelector("#sLees").checked;s.voorlees=ov.querySelector("#sVoor").checked;s.trager=ov.querySelector("#sTrag").checked;s.plak=ov.querySelector("#sPlak").checked;save();applySettings();old();};});}
+  </div><button class="btn" data-close="ok">Bewaren</button>`,v=>{},ov=>{const b=ov.querySelector("[data-close]");const old=b.onclick;b.onclick=()=>{s.simpel=ov.querySelector("#sSimpel").checked;s.lees=ov.querySelector("#sLees").checked;s.voorlees=ov.querySelector("#sVoor").checked;s.trager=ov.querySelector("#sTrag").checked;s.plak=ov.querySelector("#sPlak").checked;save();applySettings();old();if(curL&&document.querySelector(".lvwrap"))openLevel(curL,curI);};});}
 
 /* ============================================================
    BADGES, WINKEL, INLEVEREN
@@ -1785,7 +2019,27 @@ function shopModal(cat){cat=cat||"thema";modal(`<h2>🛍️ Winkel</h2><p>Je heb
   setTimeout(()=>shopModal(it.cat));},ov=>ov.querySelector(".modal").classList.add("wide"));}
 $("#tShop").onclick=()=>shopModal();
 $("#tTheory").onclick=()=>{const L=curL,i=curI,inLevel=!!document.querySelector(".lvwrap");renderTheory(inLevel?L.id:"algemeen",inLevel?()=>openLevel(L,i):goHome);};
-$("#tSet").onclick=settingsModal;
+$("#tSet").onclick=settingsModal;startWoordenlijst();
+let profMenu=null;
+function closeProfMenu(){if(profMenu){profMenu.remove();profMenu=null;}}
+function profMenuOpen(){closeProfMenu();if(!P)return;const s=P.settings;
+  profMenu=document.createElement("div");profMenu.className="pmenu";profMenu.setAttribute("role","menu");
+  profMenu.innerHTML=`<div class="pmhead"><b>${esc(P.naam)}</b><small>Klas ${esc(P.klas)}</small></div>
+   <button class="pmi" id="pmTaal" role="menuitemcheckbox" aria-checked="${!!s.simpel}"><span>🔤</span><span class="pmt">Eenvoudige taal<small>Kortere zinnen en uitleg bij moeilijke woorden</small></span><span class="pmsw ${s.simpel?"on":""}"><i></i></span></button>
+   <button class="pmi" id="pmLees" role="menuitemcheckbox" aria-checked="${!!s.lees}"><span>👓</span><span class="pmt">Leesstand<small>Grotere letters en meer ruimte</small></span><span class="pmsw ${s.lees?"on":""}"><i></i></span></button>
+   <button class="pmi" id="pmSet" role="menuitem"><span>⚙️</span><span class="pmt">Alle instellingen</span></button>
+   <button class="pmi" id="pmOut" role="menuitem"><span>⏏</span><span class="pmt">Afmelden</span></button>`;
+  document.body.appendChild(profMenu);const r=$("#tProf").getBoundingClientRect();
+  profMenu.style.top=(r.bottom+8)+"px";profMenu.style.right=Math.max(8,window.innerWidth-r.right)+"px";
+  const herteken=()=>{if(curL&&document.querySelector(".lvwrap"))openLevel(curL,curI);};
+  $("#pmTaal").onclick=()=>{s.simpel=!s.simpel;save();applySettings();closeProfMenu();herteken();toast(s.simpel?"🔤 Eenvoudige taal staat aan. Klik op een onderstreept woord voor uitleg.":"🔤 Eenvoudige taal staat uit.");};
+  $("#pmLees").onclick=()=>{s.lees=!s.lees;save();applySettings();closeProfMenu();herteken();};
+  $("#pmSet").onclick=()=>{closeProfMenu();settingsModal();};
+  $("#pmOut").onclick=()=>{closeProfMenu();$("#tOut").click();};}
+$("#tName").onclick=ev=>{ev.stopPropagation();profMenu?closeProfMenu():profMenuOpen();};
+document.addEventListener("click",ev=>{if(profMenu&&!ev.target.closest(".pmenu"))closeProfMenu();});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeProfMenu();});
+window.addEventListener("resize",closeProfMenu);
 $("#tRankChip").onclick=rankModal;
 $("#logo").onclick=()=>P&&showWorlds();
 $("#tOut").onclick=()=>{save();STORE.current=null;persist();showLogin();};
